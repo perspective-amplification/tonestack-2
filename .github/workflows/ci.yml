@@ -37,6 +37,8 @@ jobs:
           test "$(git -C "$sdk_dir" rev-parse HEAD)" = "$EMSDK_REV"
           "$sdk_dir/emsdk" install "$EMSCRIPTEN_VERSION"
           "$sdk_dir/emsdk" activate "$EMSCRIPTEN_VERSION"
+          source "$sdk_dir/emsdk_env.sh"
+          dirname "$EMSDK_NODE" >> "$GITHUB_PATH"
 
       - name: Build pinned model-free engine
         run: |
