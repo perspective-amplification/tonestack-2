@@ -1,5 +1,7 @@
 # ToneStack 2
 
+[![CI status on main](https://github.com/perspective-amplification/tonestack-2/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/perspective-amplification/tonestack-2/actions/workflows/ci.yml)
+
 ToneStack 2 is the browser-based successor to Perspective Amplification's Qt ToneStack application. Select any of the 20 passive circuits from the Qt catalogue or the Pearl OD5 active band filter. Edit components and tone controls to explore the simulated magnitude response. See the [roadmap](roadmap.md) for planned work.
 
 ## Quick Start
