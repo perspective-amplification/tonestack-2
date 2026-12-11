@@ -20,6 +20,10 @@ ToneStack 2 is the browser-based successor to Perspective Amplification's Qt Ton
 - **Named comparisons** let you save traces, recolour or delete them, and restore the settings that produced them.
 - **Configuration import and export** supports ToneStack 2 JSON, with legacy Qt `.tsc` import for built-in circuits.
 
+## Browser Support
+
+Verified on the public site in Chrome, Firefox and Playwright WebKit. Native Safari on macOS and iOS was not tested. See the [browser release notes](docs/design/browser-release.md) for versions and test coverage.
+
 ## Build
 
 First [build the pinned model-free simulator](docs/design/model-free-engine.md). Then run with Node.js 22 or later and npm:
