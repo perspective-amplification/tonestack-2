@@ -1,0 +1,35 @@
+name: Bug report
+description: Report a problem with ToneStack 2 or its simulation results.
+title: "[Bug] "
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: What happened?
+      description: Describe what you saw and what you expected instead.
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+      description: Include the circuit, changed values, and any sweep or import settings that matter.
+      placeholder: |
+        1. Open ToneStack 2.
+        2. Select Fender tone stack.
+        3. Change the following settings...
+    validations:
+      required: true
+  - type: input
+    id: environment
+    attributes:
+      label: Browser and operating system
+      description: Include the browser version and say whether you used the live site or a local build.
+      placeholder: Chrome 158 on Windows 11, live site
+    validations:
+      required: true
+  - type: textarea
+    id: evidence
+    attributes:
+      label: Supporting material
+      description: Attach a screenshot or exported configuration, or paste the relevant error message. Remove any personal information.

@@ -1,0 +1,28 @@
+name: New circuit suggestion
+description: Suggest a tone stack or filter for the ToneStack 2 catalogue.
+title: "[Circuit] "
+body:
+  - type: input
+    id: circuit
+    attributes:
+      label: Circuit name
+      description: Include the amp, pedal, or circuit variant if known.
+    validations:
+      required: true
+  - type: textarea
+    id: reference
+    attributes:
+      label: Circuit reference
+      description: Link to a public schematic, service manual, or SPICE deck, or describe the circuit if you have no link.
+    validations:
+      required: true
+  - type: textarea
+    id: settings
+    attributes:
+      label: Components and controls
+      description: List known component values, pot tapers, and source or load assumptions. Note any values you are unsure about.
+  - type: textarea
+    id: response
+    attributes:
+      label: Reference response
+      description: Share a measured or simulated response and its settings if available.
