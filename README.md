@@ -4,6 +4,10 @@ ToneStack 2 is the browser-based successor to Perspective Amplification's Qt Ton
 
 [Open ToneStack 2 on GitHub Pages](https://perspective-amplification.github.io/tonestack-2/).
 
+![Fender tone stack showing Bass, Mid and Treble controls and five frequency-response traces from a Treble potentiometer sweep](docs/images/fender-treble-sweep.png)
+
+*Fender Treble sweep at positions 10, 30, 50, 70 and 90.*
+
 ## Build
 
 First [build the pinned model-free simulator](docs/design/model-free-engine.md). Then run with Node.js 22 or later and npm:
