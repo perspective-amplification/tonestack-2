@@ -10,6 +10,8 @@ Choose **New circuit suggestion** from the [issue chooser](https://github.com/pe
 
 ## Before opening a pull request
 
+Create a branch for your changes and open a pull request targeting `main`. All changes to `main` must go through a pull request, and the GitHub Actions **Build and test** check must pass before merging.
+
 Follow the [model-free simulator build guide](docs/design/model-free-engine.md) to compile the pinned engine into `build-engine/`. From the repository root, run:
 
 ```sh
