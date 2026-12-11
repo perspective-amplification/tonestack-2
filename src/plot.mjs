@@ -23,9 +23,12 @@ function prepareCanvas(canvas, { min, max }) {
 
 export function drawGrid(canvas, range) {
   const { ctx, height, left, right, top, bottom, x, y } = prepareCanvas(canvas, range);
-  ctx.font = '12px system-ui';
-  ctx.fillStyle = '#a6b8b5';
-  ctx.strokeStyle = '#304140';
+  const tokens = getComputedStyle(document.documentElement);
+  const ink = tokens.getPropertyValue('--pa-ink').trim();
+  const uiFont = tokens.getPropertyValue('--pa-font-ui').trim();
+  ctx.font = '12px ' + tokens.getPropertyValue('--pa-font-mono').trim();
+  ctx.fillStyle = ink;
+  ctx.strokeStyle = ink;
   ctx.lineWidth = 1;
   ctx.beginPath();
   ctx.textAlign = 'center';
@@ -35,7 +38,9 @@ export function drawGrid(canvas, range) {
     ctx.lineTo(px, bottom);
     ctx.fillText(label, px, bottom + 18);
   }
+  ctx.font = '12px ' + uiFont;
   ctx.fillText('Frequency (Hz)', (left + right) / 2, height - 10);
+  ctx.font = '12px ' + tokens.getPropertyValue('--pa-font-mono').trim();
   ctx.textAlign = 'right';
   for (let value = range.max; value >= range.min; value -= range.step) {
     const py = y(value);
@@ -43,9 +48,13 @@ export function drawGrid(canvas, range) {
     ctx.lineTo(right, py);
     ctx.fillText(String(value), left - 8, py + 4);
   }
+  ctx.save();
+  ctx.globalAlpha = 0.23;
   ctx.stroke();
+  ctx.restore();
 
   ctx.save();
+  ctx.font = '12px ' + uiFont;
   ctx.translate(15, (top + bottom) / 2);
   ctx.rotate(-Math.PI / 2);
   ctx.textAlign = 'center';
@@ -62,9 +71,10 @@ export function drawTraces(canvas, range, traces) {
 
   ctx.lineJoin = 'round';
   let outOfRange = false;
-  for (const { samples, colour, width = 1.5 } of traces) {
+  for (const { samples, colour, dash = [], width = 1.5 } of traces) {
     ctx.strokeStyle = colour;
     ctx.lineWidth = width;
+    ctx.setLineDash(dash);
     ctx.beginPath();
     for (const [index, { hz, real, img }] of samples.entries()) {
       const db = 20 * Math.log10(Math.max(1e-20, Math.hypot(real, img)));
