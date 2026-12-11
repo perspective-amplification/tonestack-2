@@ -59,7 +59,7 @@ See the [detailed validation results](docs/design/build-and-validation.md) for p
 
 ## Feedback
 
-Use [GitHub Issues](https://github.com/perspective-amplification/tonestack-2/issues) to report bugs, request features, or suggest new circuits.
+Open the [GitHub issue chooser](https://github.com/perspective-amplification/tonestack-2/issues/new/choose) and pick the **Bug report**, **Feature request**, or **New circuit suggestion** template.
 
 ## Licence
 
