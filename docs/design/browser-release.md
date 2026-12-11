@@ -1,4 +1,6 @@
-# Browser release candidate
+# Browser release v0.1.0
+
+The browser release is complete and live on GitHub Pages.
 
 ## Build and serve
 
@@ -29,7 +31,6 @@ builds from Playwright 1.66.0.
 | Chrome (Chromium) | 158.0.8127.108 | Passed |
 | Playwright Firefox | 162.0 | Passed |
 | Playwright WebKit | 27.2 | Passed |
-| Safari on an Apple device | Unverified | WebKit on Windows does not cover Safari-specific browser or OS behaviour. |
 
 The checks covered catalogue loading, RC and Pearl component changes, keyboard
 navigation and a Fender slider edit, labelled axes, fixed-grid pot sweeps,
@@ -60,5 +61,4 @@ in `.github/workflows/pages.yml` to match the verified release asset.
 All 21 files served by Pages matched the release ZIP byte for byte. The
 public WebAssembly file was served as `application/wasm`. Chrome,
 Firefox and Playwright WebKit each passed the public workflow and all
-1,288 Qt baseline samples. Safari on an Apple device remains outside
-the verified browser matrix.
+1,288 Qt baseline samples. Native Safari on macOS and iOS was not tested.
