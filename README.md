@@ -57,6 +57,10 @@ See the [detailed validation results](docs/design/build-and-validation.md) for p
 - Legacy Qt `.tsc` import supports built-in circuits only.
 - Potentiometer sweeps and named comparisons are session-only and disappear when you reload the page.
 
+## Feedback
+
+Use [GitHub Issues](https://github.com/perspective-amplification/tonestack-2/issues) to report bugs, request features, or suggest new circuits.
+
 ## Licence
 
 GPL-3.0-or-later. See [LICENSE](LICENSE) and the [third-party licence register](docs/third-party.md).
