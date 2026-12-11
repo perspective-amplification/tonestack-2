@@ -21,3 +21,25 @@ file so it can be replaced with a compatible rebuild.
 See [the engine build](design/model-free-engine.md) for the source hashes
 and toolchain. The previous preview used the published npm package, which
 included unused third-party model cards with unverified terms for this use.
+
+## Interface assets
+
+The shared `pa-tokens.css` and `mark-on-dark.svg` were copied from the
+Perspective standards working tree based on commit
+`5feda7897a1c22c62358c03c8ac8bfbf81be5ef3`. The style files were uncommitted
+in that checkout. Their exact SHA-256 hashes are
+`a48f067b49cf50fcc61e1f706c27674e72a01092e57333040dd6ff25cc941704`
+and `57ffe911b2e5a0f5844390876ad4fd65c238cc201bcB16d29450fe36a2a9e1b0`.
+The matching favicon came from the Perspective website working tree based on
+`19aafa1d44baca604b9897d2decd2bc6e96ca461`, with SHA-256
+`a6d8baf80842d05a29d623f44f81984494f00c07a41d45f666f1bcaade839e8c`.
+The style standard identifies the artwork library as CC0.
+
+| Font | Pinned source | Licence notice |
+| --- | --- | --- |
+| Inter | [Fontsource Variable Inter 5.3.1](https://www.npmjs.com/package/@fontsource-variable/inter/v/5.3.1) | [SIL OFL 1.1](../src/fonts/inter-OFL.txt) |
+| JetBrains Mono | [Fontsource Variable JetBrains Mono 5.3.1](https://www.npmjs.com/package/@fontsource-variable/jetbrains-mono/v/5.3.1) | [SIL OFL 1.1](../src/fonts/jetbrains-mono-OFL.txt) |
+
+The app serves the Latin upright WOFF2 files and licence notices from its
+own origin. Both font licences permit redistribution with the included
+notices and are compatible with distributing the fonts alongside the GPL app.

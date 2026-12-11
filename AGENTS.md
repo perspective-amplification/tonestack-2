@@ -1,6 +1,6 @@
 # Repository guidance
 
-Follow the Perspective Amplification [software repository standard](https://github.com/perspective-amplification/standards/blob/main/software-repo-standard.md).
+Follow the Perspective Amplification [software repository standard](https://github.com/perspective-amplification/standards/blob/main/software-repo-standard.md) and [web app style standard](https://github.com/perspective-amplification/standards/blob/main/webapp-style/webapp-style-standard.md). Use the shared `pa-tokens.css` variables and components for the interface.
 
 - Do not edit vendored code in `dependencies/` or generated output for routine work.
 - Do not flash, connect to or operate hardware unless asked.

@@ -5,6 +5,7 @@ import { circuits, createCircuit, makeDeck, sweepPositions, tapers } from './cir
 import { SweepSimulator } from './simulation.mjs';
 import { readConfiguration, writeConfiguration } from './configuration.mjs';
 import { drawGrid, drawTraces } from './plot.mjs';
+import { formatComponentValue, parseComponentValue } from './component-values.mjs';
 
 const selector = document.querySelector('#circuit');
 const algorithm = document.querySelector('#algorithm');
@@ -24,11 +25,19 @@ const comparisonName = document.querySelector('#comparison-name');
 const comparisonSave = document.querySelector('#save-comparison');
 const comparisonList = document.querySelector('#comparisons');
 const comparisonStatus = document.querySelector('#comparison-status');
-const sweepColours = [
-  '#efb76b', '#f9df7a', '#d7e881', '#9bdf8a', '#6ed6af', '#79dafa',
-  '#8ab2ff', '#a6a0ff', '#cda0ff', '#eb9edb', '#f5a6ad', '#f08375',
-];
-const comparisonColours = ['#ffb86c', '#c5a7ff', '#7eb6ff', '#f18abd', '#e2d77f', '#bddc8b'];
+const theme = document.querySelector('#theme');
+const themeChoices = ['light', 'dark', 'auto'];
+const ink = getComputedStyle(document.documentElement).getPropertyValue('--pa-ink').trim();
+const amber = getComputedStyle(document.documentElement).getPropertyValue('--pa-amber').trim();
+const traceDashes = [[], [7, 4], [2, 3], [8, 3, 2, 3]];
+const comparisonColours = [0.7, 0.5, 0.32].map(weight => {
+  const channels = [1, 3, 5].map(index => {
+    const low = Number.parseInt(ink.slice(index, index + 2), 16);
+    const high = Number.parseInt(amber.slice(index, index + 2), 16);
+    return Math.round(low + weight * (high - low)).toString(16).padStart(2, '0');
+  });
+  return '#' + channels.join('');
+});
 const maxComparisons = 256;
 const comparisons = [];
 let sweepTraces = [];
@@ -69,9 +78,10 @@ function renderControls() {
   sweepPot.replaceChildren(...circuit.pots.map(({ id, label }) => new Option(label, id)));
   if (circuit.pots.some(({ id }) => id === previousPot)) sweepPot.value = previousPot;
   document.querySelector('#components').innerHTML = circuit.components.map(({ id, label, unit, value }) => `
-    <label class="component" for="${id}">${label}
-      <span class="field"><input type="number" id="${id}" min="1" max="2147483647" step="1"
-        required value="${value}" aria-label="${label} (${unit})"><span>${unit}</span></span>
+    <label class="component" for="${id}">${label} (${unit})
+      <input class="pa-input pa-value" id="${id}" data-unit="${unit}"
+        required value="${formatComponentValue(value, unit)}" aria-label="${label} (${unit})" aria-describedby="component-hint ${id}-error">
+      <span id="${id}-error" class="pa-error" hidden></span>
     </label>`).join('');
   document.querySelector('#pots').innerHTML = circuit.pots.map(pot => `
     <fieldset class="pot">
@@ -79,12 +89,13 @@ function renderControls() {
       <label class="position" for="${pot.id}-position">Position
         <input type="range" id="${pot.id}-position" min="0" max="99" value="${pot.position}"
           aria-label="${escapeMarkup(pot.label)} position">
-        <output for="${pot.id}-position">${pot.position}</output>
+        <output class="pa-value" for="${pot.id}-position">${pot.position}</output>
       </label>
       <div class="pot-details">
-        <label>Resistance (Ω)<input type="number" id="${pot.id}-resistance" min="1" max="2147483647"
-          step="1" required value="${pot.resistance}" aria-label="${escapeMarkup(pot.label)} resistance (Ω)"></label>
-        <label>Taper<select id="${pot.id}-taper" aria-label="${escapeMarkup(pot.label)} taper">${Object.entries(tapers)
+        <label>Resistance (Ω)<input class="pa-input pa-value" id="${pot.id}-resistance" data-unit="Ω"
+          required value="${formatComponentValue(pot.resistance, 'Ω')}" aria-label="${escapeMarkup(pot.label)} resistance (Ω)" aria-describedby="component-hint ${pot.id}-resistance-error">
+          <span id="${pot.id}-resistance-error" class="pa-error" hidden></span></label>
+        <label>Taper<select class="pa-select" id="${pot.id}-taper" aria-label="${escapeMarkup(pot.label)} taper">${Object.entries(tapers)
           .map(([id, name]) => `<option value="${id}" ${id === pot.taper ? 'selected' : ''}>${name}</option>`).join('')}</select></label>
       </div>
     </fieldset>`).join('');
@@ -93,6 +104,7 @@ function renderControls() {
 function setStatus(state, message) {
   status.dataset.state = state;
   status.textContent = message;
+  status.classList.toggle('pa-note--error', state === 'error');
   updateTraceActions();
 }
 
@@ -105,7 +117,7 @@ function scheduleSweep() {
   if (!form.checkValidity()) {
     setStatus('error', factors.some(input => !input.validity.valid)
       ? 'Enter a taper factor from 0 to 1.'
-      : 'Enter a whole number from 1 to 2,147,483,647 for each component value.');
+      : 'Enter a component value from 1 to 2,147,483,647 in its base unit, or use schematic notation.');
     return;
   }
   const circuitId = selector.value;
@@ -170,7 +182,7 @@ function redrawTraces() {
   const id = selector.value;
   return drawTraces(plot, settings[id].plotRange, [
     ...comparisons, ...sweepTraces,
-    { samples: lastValid.get(id) ?? [], colour: '#70e1c7', width: 2.5 },
+    { samples: lastValid.get(id) ?? [], colour: ink, width: 2.5 },
   ]);
 }
 
@@ -201,7 +213,12 @@ sweepForm.addEventListener('submit', event => {
       label: pot.label,
       cases: positions.map((position, index) => {
         pot.position = position;
-        return { position, colour: sweepColours[index], deck: makeDeck(circuit) };
+        return {
+          position,
+          colour: comparisonColours[index % comparisonColours.length],
+          dash: traceDashes[index % traceDashes.length],
+          deck: makeDeck(circuit),
+        };
       }),
     };
     updateTraceActions();
@@ -215,22 +232,18 @@ sweepClear.addEventListener('click', clearSweep);
 async function runPotSweep({ version, label, cases }) {
   const traces = [];
   try {
-    for (const { position, colour, deck } of cases) {
+    for (const { position, colour, dash, deck } of cases) {
       // Let the browser display progress and handle edits between simulations.
       sweepStatus.textContent = 'Sweeping ' + label + ' · ' + (traces.length + 1) + ' / ' + cases.length;
       await new Promise(resolve => setTimeout(resolve, 0));
       if (version !== sweepRevision) return;
-      traces.push({ position, colour, samples: await simulator.run(deck) });
+      traces.push({ position, colour, dash, samples: await simulator.run(deck) });
       if (version !== sweepRevision) return;
     }
     sweepTraces = traces;
-    sweepLegend.replaceChildren(...traces.map(({ position, colour }) => {
+    sweepLegend.replaceChildren(...traces.map(({ position, colour, dash }) => {
       const item = document.createElement('li');
-      const swatch = document.createElement('i');
-      swatch.className = 'swatch';
-      swatch.style.backgroundColor = colour;
-      swatch.setAttribute('aria-hidden', 'true');
-      item.append(swatch, String(position));
+      item.append(createSwatch(colour, dash), String(position));
       return item;
     }));
     const outside = redrawTraces();
@@ -257,6 +270,28 @@ function restoreComparison(comparison) {
   comparisonStatus.textContent = 'Restored ' + comparison.name + '.';
 }
 
+function drawSwatch(swatch, colour, dash) {
+  const context = swatch.getContext('2d');
+  context.clearRect(0, 0, swatch.width, swatch.height);
+  context.strokeStyle = colour;
+  context.lineWidth = 2;
+  context.setLineDash(dash);
+  context.beginPath();
+  context.moveTo(0, 4);
+  context.lineTo(swatch.width, 4);
+  context.stroke();
+}
+
+function createSwatch(colour, dash) {
+  const swatch = document.createElement('canvas');
+  swatch.className = 'swatch';
+  swatch.width = 24;
+  swatch.height = 8;
+  swatch.setAttribute('aria-hidden', 'true');
+  drawSwatch(swatch, colour, dash);
+  return swatch;
+}
+
 function addComparisonRow(comparison) {
   const item = document.createElement('li');
   const details = document.createElement('div');
@@ -266,24 +301,29 @@ function addComparisonRow(comparison) {
   const circuit = document.createElement('span');
   circuit.className = 'comparison-circuit';
   circuit.textContent = comparison.circuit.name;
-  details.append(name, circuit);
+  const swatch = createSwatch(comparison.colour, comparison.dash);
+  details.append(swatch, ' ', name, circuit);
   const colour = document.createElement('input');
   colour.type = 'color';
+  colour.className = 'pa-input';
   colour.value = comparison.colour;
   colour.setAttribute('aria-label', 'Colour for ' + comparison.name);
   colour.addEventListener('input', () => {
     comparison.colour = colour.value;
+    drawSwatch(swatch, comparison.colour, comparison.dash);
     redrawTraces();
   });
 
   const restore = document.createElement('button');
   restore.type = 'button';
+  restore.className = 'pa-btn';
   restore.textContent = 'Restore settings';
   restore.setAttribute('aria-label', 'Restore settings for ' + comparison.name);
   restore.addEventListener('click', () => restoreComparison(comparison));
 
   const remove = document.createElement('button');
   remove.type = 'button';
+  remove.className = 'pa-btn pa-btn--danger';
   remove.textContent = 'Delete';
   remove.setAttribute('aria-label', 'Delete ' + comparison.name);
   remove.addEventListener('click', () => {
@@ -314,7 +354,8 @@ comparisonForm.addEventListener('submit', event => {
     circuitId,
     circuit: structuredClone(settings[circuitId]),
     samples: lastValid.get(circuitId),
-    colour: comparisonColours[nextColour++ % comparisonColours.length],
+    colour: comparisonColours[nextColour % comparisonColours.length],
+    dash: traceDashes[Math.floor(nextColour++ / comparisonColours.length) % traceDashes.length],
   };
   comparisons.push(comparison);
   addComparisonRow(comparison);
@@ -330,14 +371,28 @@ form.addEventListener('input', ({ target }) => {
   if (target === algorithm) circuit.taperSettings.algorithm = target.value;
   if (target.dataset.factor) circuit.taperSettings[target.dataset.factor] = target.valueAsNumber;
   const component = circuit.components.find(({ id }) => target.id === id);
-  if (component) component.value = target.valueAsNumber;
+  const value = target.dataset.unit ? parseComponentValue(target.value, target.dataset.unit) : target.valueAsNumber;
+  if (target.dataset.unit) {
+    target.setCustomValidity(Number.isFinite(value) ? '' : 'Enter a valid component value.');
+    target.setAttribute('aria-invalid', String(!target.validity.valid));
+    const error = document.getElementById(target.id + '-error');
+    error.textContent = target.validationMessage;
+    error.hidden = target.validity.valid;
+  }
+  if (component && target.validity.valid) component.value = value;
   const pot = circuit.pots.find(({ id }) => target.id.startsWith(id + '-'));
   if (pot) {
     const property = target.id.slice(pot.id.length + 1);
-    pot[property] = property === 'taper' ? target.value : target.valueAsNumber;
+    if (target.validity.valid) pot[property] = property === 'taper' ? target.value : value;
     if (property === 'position') target.nextElementSibling.value = target.value;
   }
   scheduleSweep();
+});
+
+form.addEventListener('change', ({ target }) => {
+  if (target.dataset.unit && target.validity.valid) {
+    target.value = formatComponentValue(parseComponentValue(target.value, target.dataset.unit), target.dataset.unit);
+  }
 });
 
 function redrawPlot() {
@@ -415,6 +470,26 @@ document.querySelector('#reset').addEventListener('click', () => {
   renderControls();
   scheduleSweep();
 });
+function applyTheme(choice) {
+  const mode = themeChoices.includes(choice) ? choice : 'light';
+  document.documentElement.dataset.theme = mode;
+  theme.value = mode;
+}
+
+try {
+  applyTheme(localStorage.getItem('tonestack-theme'));
+} catch {
+  applyTheme('light');
+}
+theme.addEventListener('change', () => {
+  applyTheme(theme.value);
+  try {
+    localStorage.setItem('tonestack-theme', theme.value);
+  } catch {
+    // The current view still works when storage is unavailable.
+  }
+});
 new ResizeObserver(redrawPlot).observe(grid);
+void document.fonts.ready.then(redrawPlot);
 renderControls();
 scheduleSweep();

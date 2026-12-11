@@ -145,3 +145,11 @@ imported the original seven-entry Qt basic catalogue and a Qt v2 Pearl
 configuration, and rejected an unsupported deck while preserving the selected
 circuit. The host test compared all 161 complex samples before and after
 serialising an imported Pearl configuration.
+
+## Interface style
+
+ToneStack 2 uses the Perspective web app tokens and brand mark. Light is
+the initial theme. A preference for Light, Dark or System is held locally,
+and the plot canvas stays white. Component and pot resistance fields accept
+schematic notation and whole values in the catalogue units on their labels.
+The simulator and configuration files continue to use the integer base units.

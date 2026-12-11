@@ -1,36 +1,50 @@
 <!doctype html>
 <!-- SPDX-License-Identifier: GPL-3.0-or-later -->
 <!-- Copyright (c) 2026 Oliver Gardiner -->
-<html lang="en-GB">
+<html lang="en-GB" data-theme="light">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>ToneStack 2</title>
+  <link rel="icon" type="image/svg+xml" href="./favicon.svg">
+  <link rel="stylesheet" href="./pa-tokens.css">
   <link rel="stylesheet" href="./styles.css">
 </head>
 <body>
-  <header class="topbar">
-    <div class="brand"><span aria-hidden="true">∿</span> ToneStack <b>2</b></div>
+  <header class="pa-appbar topbar">
+    <a class="brand" href="https://perspectiveamplification.co.uk/" aria-label="Perspective Amplification">
+      <img src="./mark-on-dark.svg" alt="" width="32" height="32">
+    </a>
+    <span class="pa-appname">ToneStack 2</span>
+    <span class="pa-spacer"></span>
+    <div class="theme-picker">
+      <label for="theme">Theme</label>
+      <select class="pa-select" id="theme">
+        <option value="light">Light</option>
+        <option value="dark">Dark</option>
+        <option value="auto">System</option>
+      </select>
+    </div>
   </header>
   <main>
     <div class="heading">
       <h1 id="circuit-title">RC low-pass</h1>
-      <div class="circuit-picker"><label for="circuit">Circuit</label> <select id="circuit"></select></div>
+      <div class="circuit-picker"><label for="circuit">Circuit</label> <select class="pa-select" id="circuit"></select></div>
     </div>
     <div class="configuration-actions">
       <div class="file-label"><label for="configuration-file">Import configuration</label>
-        <input id="configuration-file" type="file" accept=".tsc,.json,application/json">
+        <input class="pa-input" id="configuration-file" type="file" accept=".tsc,.json,application/json">
       </div>
-      <button id="export-configuration" type="button">Export configuration</button>
+      <button class="pa-btn" id="export-configuration" type="button">Export configuration</button>
       <p id="configuration-status" class="tool-status" role="status"></p>
     </div>
     <div class="workspace">
-      <form class="panel controls" id="settings">
+      <form class="pa-card controls" id="settings">
         <section id="pot-section" hidden>
           <div class="section-title">
             <h2>Tone controls</h2>
             <div class="algorithm-picker"><label for="algorithm">Taper algorithm</label>
-              <select id="algorithm">
+              <select class="pa-select" id="algorithm">
                 <option value="midpoint">Midpoint</option>
                 <option value="legacy">Legacy</option>
               </select>
@@ -39,35 +53,36 @@
           <details class="taper-factors">
             <summary>Midpoint factors</summary>
             <div class="tool-form">
-              <label>Log <input type="number" min="0" max="1" step="any" data-factor="log" required></label>
-              <label>Log A <input type="number" min="0" max="1" step="any" data-factor="logA" required></label>
-              <label>Reverse log <input type="number" min="0" max="1" step="any" data-factor="reverseLog" required></label>
+              <label>Log <input class="pa-input pa-value" type="number" min="0" max="1" step="any" data-factor="log" required></label>
+              <label>Log A <input class="pa-input pa-value" type="number" min="0" max="1" step="any" data-factor="logA" required></label>
+              <label>Reverse log <input class="pa-input pa-value" type="number" min="0" max="1" step="any" data-factor="reverseLog" required></label>
             </div>
           </details>
           <div id="pots"></div>
         </section>
-        <div class="section-title"><h2>Components</h2><button type="button" id="reset">Reset</button></div>
+        <div class="section-title"><h2>Components</h2><button class="pa-btn" type="button" id="reset">Reset</button></div>
+        <p class="component-hint" id="component-hint">Use schematic notation such as 4k7, 22n or 22u. Bare numbers use the units shown on the labels.</p>
         <div id="components"></div>
       </form>
-      <section class="panel response" aria-labelledby="response-title">
+      <section class="pa-card response" aria-labelledby="response-title">
         <div class="section-title">
           <h2 id="response-title">Frequency response</h2>
           <span class="legend"><i aria-hidden="true"></i> Magnitude</span>
         </div>
-        <div class="plot" role="img" aria-label="Output magnitude in decibels against logarithmic frequency from 10 Hz to 100 kHz">
+        <div class="pa-canvas plot" role="img" aria-label="Output magnitude in decibels against logarithmic frequency from 10 Hz to 100 kHz">
           <canvas id="plot-grid" aria-hidden="true"></canvas>
           <canvas id="plot" aria-hidden="true"></canvas>
         </div>
-        <p id="status" role="status" data-state="running">Starting simulator…</p>
+        <p class="pa-note" id="status" role="status" data-state="running">Starting simulator…</p>
         <section class="trace-tools" id="sweep-section" aria-labelledby="sweep-heading" hidden>
           <h3 id="sweep-heading">Potentiometer sweep</h3>
           <form id="sweep-form" class="tool-form">
-            <div class="sweep-picker"><label for="sweep-pot">Control</label><select id="sweep-pot"></select></div>
-            <label>From <input id="sweep-from" type="number" min="0" max="99" step="1" value="0" required></label>
-            <label>To <input id="sweep-to" type="number" min="0" max="99" step="1" value="99" required></label>
-            <label>Traces <input id="sweep-count" type="number" min="2" max="12" step="1" value="5" required></label>
-            <button id="run-sweep">Run sweep</button>
-            <button id="clear-sweep" type="button" hidden>Clear sweep</button>
+            <div class="sweep-picker"><label for="sweep-pot">Control</label><select class="pa-select" id="sweep-pot"></select></div>
+            <label>From <input class="pa-input pa-value" id="sweep-from" type="number" min="0" max="99" step="1" value="0" required></label>
+            <label>To <input class="pa-input pa-value" id="sweep-to" type="number" min="0" max="99" step="1" value="99" required></label>
+            <label>Traces <input class="pa-input pa-value" id="sweep-count" type="number" min="2" max="12" step="1" value="5" required></label>
+            <button class="pa-btn pa-btn--primary" id="run-sweep">Run sweep</button>
+            <button class="pa-btn" id="clear-sweep" type="button" hidden>Clear sweep</button>
           </form>
           <p id="sweep-status" class="tool-status" role="status"></p>
           <ul id="sweep-legend" class="sweep-legend" aria-label="Sweep positions"></ul>
@@ -75,21 +90,22 @@
         <section class="trace-tools" aria-labelledby="comparison-heading">
           <h3 id="comparison-heading">Comparisons</h3>
           <form id="comparison-form" class="tool-form">
-            <label>Trace name <input id="comparison-name" maxlength="80" required></label>
-            <button id="save-comparison">Save current trace</button>
+            <label>Trace name <input class="pa-input" id="comparison-name" maxlength="80" required></label>
+            <button class="pa-btn" id="save-comparison">Save current trace</button>
           </form>
           <p id="comparison-status" class="tool-status" role="status"></p>
           <ul id="comparisons" class="comparisons"></ul>
         </section>
       </section>
     </div>
-    <footer class="source-links">
+  </main>
+  <footer class="pa-footer source-links">
+      <a href="https://github.com/perspective-amplification/tonestack-2">GitHub</a>
       <a href="./tonestack-source.tar.gz">Application source</a>
       <a href="./vendor/engine-source.tar.gz">Simulator source</a>
       <a href="./THIRD-PARTY.md">Third-party notices</a>
       <a href="./LICENSE.txt">ToneStack 2 licence</a>
-    </footer>
-  </main>
+  </footer>
   <script type="module" src="./main.mjs"></script>
 </body>
 </html>
