@@ -43,6 +43,15 @@ npm run preview
 
 Open <http://127.0.0.1:4173/tonestack-2/>. The plot recalculates as you edit. Sweep one potentiometer over a range of positions, or save the current trace as a named comparison. Comparisons can be recoloured, restored or deleted during the browser session. Use **Import configuration** for ToneStack 2 JSON or legacy Qt `.tsc` files. **Export configuration** downloads the selected circuit as ToneStack 2 JSON. Run `npm test` to check the catalogue and compare RC, Fender and Pearl OD5 sweeps with the Qt numerical references. The generated site is in `dist/`. See [build and validation](docs/design/build-and-validation.md) for the reference circuit and recorded browser results.
 
+## Validation
+
+The public build matched the Qt numerical baselines in Chrome, Firefox and Playwright WebKit. Each browser passed all 1,288 complex-voltage comparisons across eight sweeps, with 161 frequency points per sweep from 10 Hz to 100 kHz.
+
+- **RC low-pass:** capacitor values of 1,000 pF and 2,200 pF.
+- **Fender and Pearl OD5:** linear potentiometer positions 10, 49 and 90 for each circuit.
+
+See the [detailed validation results](docs/design/build-and-validation.md) for per-case errors and tolerances.
+
 ## Licence
 
 GPL-3.0-or-later. See [LICENSE](LICENSE) and the [third-party licence register](docs/third-party.md).
