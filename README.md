@@ -2,7 +2,12 @@
 
 ToneStack 2 is the browser-based successor to Perspective Amplification's Qt ToneStack application. Select any of the 20 passive circuits from the Qt catalogue or the Pearl OD5 active band filter. Edit components and tone controls to explore the simulated magnitude response. See the [roadmap](roadmap.md) for planned work.
 
-[Open ToneStack 2 on GitHub Pages](https://perspective-amplification.github.io/tonestack-2/).
+## Quick Start
+
+1. Open [ToneStack 2](https://perspective-amplification.github.io/tonestack-2/).
+2. Choose **Fender tone stack** from the **Circuit** menu.
+3. Under **Potentiometer sweep**, choose **Treble** for **Control**. Set **From** to **10**, **To** to **90**, and **Traces** to **5**.
+4. Click **Run sweep** to plot the responses at positions 10, 30, 50, 70 and 90.
 
 ![Fender tone stack showing Bass, Mid and Treble controls and five frequency-response traces from a Treble potentiometer sweep](docs/images/fender-treble-sweep.png)
 
