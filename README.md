@@ -2,6 +2,8 @@
 
 ToneStack 2 is the browser-based successor to Perspective Amplification's Qt ToneStack application. Select any of the 20 passive circuits from the Qt catalogue or the Pearl OD5 active band filter. Edit components and tone controls to explore the simulated magnitude response. See the [roadmap](roadmap.md) for planned work.
 
+[Open ToneStack 2 on GitHub Pages](https://perspective-amplification.github.io/tonestack-2/).
+
 ## Build
 
 First [build the pinned model-free simulator](docs/design/model-free-engine.md). Then run with Node.js 22 or later and npm:

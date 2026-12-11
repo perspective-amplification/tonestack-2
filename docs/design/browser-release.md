@@ -48,7 +48,17 @@ The 38 host tests include RC, Fender and Pearl comparisons against the Qt
 numerical references, and runtime checks of all 21 catalogue entries. The original desktop Qt Debug suite passed 8/8 and its Release numerical test passed. See
 [build and validation](build-and-validation.md) for the tolerances.
 
-## Publication status
+## GitHub Pages
 
-GitHub Pages is not enabled on the configured repository. The verified release archive is ready for static hosting. Safari on an
-Apple device remains outside the verified browser matrix.
+[The public site](https://perspective-amplification.github.io/tonestack-2/)
+serves the verified [v0.1.0 release ZIP](https://github.com/perspective-amplification/tonestack-2/releases/tag/v0.1.0).
+The manually dispatched Pages workflow checks the release ZIP's SHA-256
+and verifies both source archives and licence notices are present before
+deploying. To publish a later version, update the release tag and SHA-256
+in `.github/workflows/pages.yml` to match the verified release asset.
+
+All 21 files served by Pages matched the release ZIP byte for byte. The
+public WebAssembly file was served as `application/wasm`. Chrome,
+Firefox and Playwright WebKit each passed the public workflow and all
+1,288 Qt baseline samples. Safari on an Apple device remains outside
+the verified browser matrix.
