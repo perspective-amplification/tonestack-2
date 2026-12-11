@@ -52,6 +52,11 @@ The public build matched the Qt numerical baselines in Chrome, Firefox and Playw
 
 See the [detailed validation results](docs/design/build-and-validation.md) for per-case errors and tolerances.
 
+## Known Limitations
+
+- Legacy Qt `.tsc` import supports built-in circuits only.
+- Potentiometer sweeps and named comparisons are session-only and disappear when you reload the page.
+
 ## Licence
 
 GPL-3.0-or-later. See [LICENSE](LICENSE) and the [third-party licence register](docs/third-party.md).
