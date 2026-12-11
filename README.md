@@ -13,6 +13,13 @@ ToneStack 2 is the browser-based successor to Perspective Amplification's Qt Ton
 
 *Fender Treble sweep at positions 10, 30, 50, 70 and 90.*
 
+## Features
+
+- **21 circuits** with editable components and live frequency-response plots, including Fender and Pearl OD5.
+- **Potentiometer sweeps** overlay the response at multiple control positions.
+- **Named comparisons** let you save traces, recolour or delete them, and restore the settings that produced them.
+- **Configuration import and export** supports ToneStack 2 JSON, with legacy Qt `.tsc` import for built-in circuits.
+
 ## Build
 
 First [build the pinned model-free simulator](docs/design/model-free-engine.md). Then run with Node.js 22 or later and npm:
