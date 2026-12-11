@@ -61,6 +61,8 @@ See the [detailed validation results](docs/design/build-and-validation.md) for p
 
 Open the [GitHub issue chooser](https://github.com/perspective-amplification/tonestack-2/issues/new/choose) and pick the **Bug report**, **Feature request**, or **New circuit suggestion** template.
 
+See the [contribution guide](CONTRIBUTING.md) for build, test and pull request instructions.
+
 ## Licence
 
 GPL-3.0-or-later. See [LICENSE](LICENSE) and the [third-party licence register](docs/third-party.md).
