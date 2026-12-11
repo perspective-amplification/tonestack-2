@@ -24,6 +24,13 @@ ToneStack 2 is the browser-based successor to Perspective Amplification's Qt Ton
 
 Verified on the public site in Chrome, Firefox and Playwright WebKit. Native Safari on macOS and iOS was not tested. See the [browser release notes](docs/design/browser-release.md) for versions and test coverage.
 
+## Downloads
+
+- [v0.1.0 release notes](https://github.com/perspective-amplification/tonestack-2/releases/tag/v0.1.0)
+- [Browser build ZIP](https://github.com/perspective-amplification/tonestack-2/releases/download/v0.1.0/ToneStack-2-browser-release.zip)
+- [ToneStack 2 application source archive](https://perspective-amplification.github.io/tonestack-2/tonestack-source.tar.gz)
+- [Model-free simulator source archive](https://perspective-amplification.github.io/tonestack-2/vendor/engine-source.tar.gz)
+
 ## Build
 
 First [build the pinned model-free simulator](docs/design/model-free-engine.md). Then run with Node.js 22 or later and npm:
