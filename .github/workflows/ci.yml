@@ -1,0 +1,61 @@
+name: CI
+
+on:
+  pull_request:
+    branches: [main]
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  build-and-test:
+    name: Build and test
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    env:
+      EMSDK_REV: c0bb220cb6e6f4e0fabb6f6db9efd53390ef5e56
+      EMSCRIPTEN_VERSION: 4.0.23
+    steps:
+      - name: Check out source
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Install build tools
+        run: |
+          sudo apt-get update
+          sudo apt-get install --no-install-recommends -y autoconf automake bison flex libtool make
+
+      - name: Install pinned Emscripten SDK
+        run: |
+          sdk_dir="$RUNNER_TEMP/emsdk"
+          git init "$sdk_dir"
+          git -C "$sdk_dir" fetch --depth=1 https://github.com/emscripten-core/emsdk.git "$EMSDK_REV"
+          git -C "$sdk_dir" checkout --detach FETCH_HEAD
+          test "$(git -C "$sdk_dir" rev-parse HEAD)" = "$EMSDK_REV"
+          "$sdk_dir/emsdk" install "$EMSCRIPTEN_VERSION"
+          "$sdk_dir/emsdk" activate "$EMSCRIPTEN_VERSION"
+
+      - name: Build pinned model-free engine
+        run: |
+          sdk_dir="$RUNNER_TEMP/emsdk"
+          source "$sdk_dir/emsdk_env.sh"
+          export PATH="$sdk_dir/upstream/bin:$PATH"
+          ENGINE_JOBS="$(nproc)" bash scripts/build-engine.sh build-engine
+
+      - name: Install npm packages
+        run: |
+          source "$RUNNER_TEMP/emsdk/emsdk_env.sh"
+          npm ci --ignore-scripts
+
+      - name: Run tests
+        run: |
+          source "$RUNNER_TEMP/emsdk/emsdk_env.sh"
+          npm test
+
+      - name: Build browser app
+        run: |
+          source "$RUNNER_TEMP/emsdk/emsdk_env.sh"
+          npm run build
