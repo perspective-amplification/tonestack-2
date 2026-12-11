@@ -1,0 +1,51 @@
+name: Deploy verified release to Pages
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: github-pages
+  cancel-in-progress: false
+
+jobs:
+  package:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Verify and unpack the release
+        env:
+          RELEASE: v0.1.0
+          ARCHIVE: ToneStack-2-browser-release.zip
+          SHA256: 88b228a03939c113385fcb6108ad5ea1aa43ba5312f862dc616cfb83fd84d9b7
+        run: |
+          curl --fail --silent --show-error --location --retry 4 \
+            "https://github.com/${GITHUB_REPOSITORY}/releases/download/${RELEASE}/${ARCHIVE}" \
+            -o "${ARCHIVE}"
+          printf '%s  %s\n' "${SHA256}" "${ARCHIVE}" | sha256sum --check -
+          unzip -q "${ARCHIVE}" -d site
+          for file in index.html LICENSE.txt THIRD-PARTY.md tonestack-source.tar.gz \
+            vendor/spice.wasm vendor/engine-source.tar.gz vendor/engine-build.txt \
+            vendor/eecircuit-engine.LICENSE.txt vendor/ngspice.COPYING.txt \
+            vendor/emscripten.LICENSE.txt vendor/musl.COPYRIGHT.txt vendor/compiler-rt.LICENSE.txt; do
+            test -s "site/${file}"
+          done
+      - name: Upload Pages artifact
+        uses: actions/upload-pages-artifact@fc324d3547104276b827a68afc52ff2a11cc49c9 # v5.0.0
+        with:
+          path: site
+
+  deploy:
+    needs: package
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@368f82528645a54fb793d4d04e342629a3f51346 # v5.0.1

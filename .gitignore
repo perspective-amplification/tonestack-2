@@ -1,0 +1,16 @@
+node_modules/
+build/
+build-*/
+dist/
+coverage/
+*.tsbuildinfo
+npm-debug.log*
+.env
+.env.*
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+*.exe
+*.msi
+*.wasm
