@@ -28,8 +28,8 @@ Verified on the public site in Chrome, Firefox and Playwright WebKit. Native Saf
 
 ## Downloads
 
-- [v0.1.0 release notes](https://github.com/perspective-amplification/tonestack-2/releases/tag/v0.1.0)
-- [Browser build ZIP](https://github.com/perspective-amplification/tonestack-2/releases/download/v0.1.0/ToneStack-2-browser-release.zip)
+- [v0.2.0 release notes](https://github.com/perspective-amplification/tonestack-2/releases/tag/v0.2.0)
+- [Browser build ZIP](https://github.com/perspective-amplification/tonestack-2/releases/download/v0.2.0/ToneStack-2-browser-release.zip)
 - [ToneStack 2 application source archive](https://perspective-amplification.github.io/tonestack-2/tonestack-source.tar.gz)
 - [Model-free simulator source archive](https://perspective-amplification.github.io/tonestack-2/vendor/engine-source.tar.gz)
 
