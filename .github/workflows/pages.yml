@@ -16,9 +16,9 @@ jobs:
     steps:
       - name: Verify and unpack the release
         env:
-          RELEASE: v0.3.0
-          ARCHIVE: ToneStack-2-v0.3.0-browser-release.zip
-          SHA256: 3056386e49bc338334edf95c0d2213fc09bd472b16382d11fbc050e9e66a4386
+          RELEASE: v0.3.1
+          ARCHIVE: ToneStack-2-v0.3.1-browser-release.zip
+          SHA256: c02ef7615581c6b7debe2876bd55d4fa72ec13c7d0049c695ff25b91362dd506
         run: |
           curl --fail --silent --show-error --location --retry 4 \
             "https://github.com/${GITHUB_REPOSITORY}/releases/download/${RELEASE}/${ARCHIVE}" \

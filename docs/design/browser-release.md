@@ -3,6 +3,21 @@
 GitHub Pages serves a pinned release ZIP, not the `main` branch. Each
 release below records what changed and how it was checked.
 
+## v0.3.1
+
+Links drop common tracking parameters, such as `utm_*` and `fbclid`,
+instead of reporting them as ignored settings. See
+[links](build-and-validation.md#links) for the full list.
+
+The simulator files are byte-identical to v0.2.0. From a clean checkout,
+`npm ci --ignore-scripts`, `npm test` (44 host tests passed) and
+`npm run build` succeeded on Windows with Node.js 26.14.0. In the Claude
+desktop built-in browser (Chromium) on `npm run preview`, a Big Muff link
+with `utm_source`, `fbclid` and an unknown parameter reported only the
+unknown one. The selector order, Copy link, the simulation and the
+`application/wasm` type were also checked. Firefox, WebKit and the public
+site were not checked before release.
+
 ## v0.3.0
 
 The circuit selector lists the passive tone stacks, Pearl OD5 and then the
