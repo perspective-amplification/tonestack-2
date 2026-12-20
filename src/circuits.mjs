@@ -405,6 +405,7 @@ export function createCircuit(id) {
 }
 
 const spiceSuffix = { pF: 'p', 'µH': 'u' };
+const minimumSegment = 1; // ohms
 
 export function makeDeck(circuit, algorithm = circuit.taperSettings.algorithm) {
   const lines = ['ToneStack AC analysis', 'VIN 0 1 DC 0 AC 1'];
@@ -412,7 +413,10 @@ export function makeDeck(circuit, algorithm = circuit.taperSettings.algorithm) {
     lines.push([id, from, to, value + (spiceSuffix[unit] ?? '')].join(' '));
   }
   for (const { id, lowNodes, highNodes, resistance, position, taper, gang } of circuit.pots) {
-    const [low, high] = splitPot(resistance, position, taper, algorithm, circuit.taperSettings);
+    // ngspice sets a resistor below 1e-12 ohm to 1e-12 and reports a singular matrix, which gives
+    // wrong responses at the end stops. A real wiper has a few ohms of contact resistance anyway.
+    const [low, high] = splitPot(resistance, position, taper, algorithm, circuit.taperSettings)
+      .map(value => Math.max(value, minimumSegment));
     const segments = [['LO', lowNodes, low], ['HI', highNodes, high]];
     if (gang) segments.push(['LO2', gang.lowNodes, low], ['HI2', gang.highNodes, high]);
     for (const [suffix, nodes, value] of segments) {

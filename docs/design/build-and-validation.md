@@ -33,7 +33,10 @@ Fender tone stack, unless a link selects another circuit. The topologies and app
 Component values are in whole ohms, picofarads or microhenries, following the Qt component adapters. Fender exposes position (0–99),
 resistance and taper for Bass, Mid and Treble, plus a per-circuit midpoint or legacy
 taper algorithm. The browser uses Qt’s default midpoint factors and integer pot
-splits. At zero-ohm segments ngspice applies its minimum resistance. Circuit edits
+splits. Each pot segment is at least 1 Ω, so the end stops (positions 0 and 99)
+never pass a zero-ohm resistor to ngspice. A zero-ohm segment gave wrong
+responses at the end stops. In a host check, every circuit with pots simulated all 161 samples with all pots
+at 0 and at 99. Circuit edits
 are kept in memory while switching circuits. Reset restores the selected circuit’s
 components and pot settings.
 
