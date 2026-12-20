@@ -1,26 +1,35 @@
-# Browser release v0.1.0
+# Browser releases
 
-The browser release is complete and live on GitHub Pages.
+GitHub Pages serves a pinned release ZIP, not the `main` branch. Each
+release below records what changed and how it was checked.
 
-## Build and serve
+## v0.3.0
 
-From a clean checkout, first [build the pinned model-free simulator](model-free-engine.md). Then run with Node.js 22 or later and npm:
+The circuit selector lists the passive tone stacks, Pearl OD5 and then the
+basic filters, so the page opens on the Fender tone stack. Query-string links
+select a circuit and override its settings, and **Copy link** writes one. See
+[links](build-and-validation.md#links) for the parameters.
 
-```sh
-npm ci --ignore-scripts
-npm test
-npm run build
-npm run preview
-```
+The simulator files (`spice.wasm`, `spice.mjs`, `eecircuit-engine.mjs`,
+`engine-build.txt` and the engine source archive) are byte-identical to
+v0.2.0. From a clean checkout, `npm ci --ignore-scripts`, `npm test`
+(43 host tests passed) and `npm run build` succeeded on Windows with
+Node.js 26.14.0. The build was served by `npm run preview` and opened in
+the Claude desktop built-in browser (Chromium). The selector order, a Pearl
+OD5 link, Copy link, an RC simulation and the `application/wasm` type were
+checked. Firefox, WebKit and the public site were not checked for v0.3.0.
 
-The application is served locally at <http://127.0.0.1:4173/tonestack-2/>.
-The build copies the application, licence, simulator and corresponding
-source and notices to `dist/`. Static hosting can serve the contents at
-the root or at a subpath ending in `/`. Serve the modules as JavaScript
-and `vendor/spice.wasm` as `application/wasm`. Preserve the paths and keep
-the source archive and notices accessible alongside the binary.
+## v0.2.0
 
-## Browser verification
+v0.2.0 adopted the shared Perspective Amplification branding, themes and
+schematic notation. Chrome, Firefox and Playwright WebKit passed the
+workflow checks and all 1,288 Qt baseline samples per browser.
+
+## v0.1.0
+
+The checks below were recorded for v0.1.0.
+
+### Browser verification
 
 The production build was served under `/tonestack-2/` on Windows. The
 same automated workflow ran in installed Chrome and the Firefox and WebKit
@@ -49,16 +58,46 @@ The 38 host tests include RC, Fender and Pearl comparisons against the Qt
 numerical references, and runtime checks of all 21 catalogue entries. The original desktop Qt Debug suite passed 8/8 and its Release numerical test passed. See
 [build and validation](build-and-validation.md) for the tolerances.
 
-## GitHub Pages
-
-[The public site](https://perspective-amplification.github.io/tonestack-2/)
-serves the verified [v0.1.0 release ZIP](https://github.com/perspective-amplification/tonestack-2/releases/tag/v0.1.0).
-The manually dispatched Pages workflow checks the release ZIP's SHA-256
-and verifies both source archives and licence notices are present before
-deploying. To publish a later version, update the release tag and SHA-256
-in `.github/workflows/pages.yml` to match the verified release asset.
+### GitHub Pages for v0.1.0
 
 All 21 files served by Pages matched the release ZIP byte for byte. The
 public WebAssembly file was served as `application/wasm`. Chrome,
 Firefox and Playwright WebKit each passed the public workflow and all
 1,288 Qt baseline samples. Native Safari on macOS and iOS was not tested.
+
+## Build and serve
+
+From a clean checkout, first [build the pinned model-free simulator](model-free-engine.md). Then run with Node.js 22 or later and npm:
+
+```sh
+npm ci --ignore-scripts
+npm test
+npm run build
+npm run preview
+```
+
+The application is served locally at <http://127.0.0.1:4173/tonestack-2/>.
+The build copies the application, licence, simulator and corresponding
+source and notices to `dist/`. Static hosting can serve the contents at
+the root or at a subpath ending in `/`. Serve the modules as JavaScript
+and `vendor/spice.wasm` as `application/wasm`. Preserve the paths and keep
+the source archive and notices accessible alongside the binary.
+
+## Publishing to GitHub Pages
+
+[The public site](https://perspective-amplification.github.io/tonestack-2/)
+serves the release ZIP named in `.github/workflows/pages.yml`. The manually
+dispatched workflow downloads that asset, checks its SHA-256 and verifies
+that both source archives and the licence notices are present before
+deploying. Running the workflow redeploys the pinned release. To publish a
+new version:
+
+1. Bump the version in `package.json` and `package-lock.json` and update
+   the release links and notes.
+2. From a clean checkout, run `npm ci --ignore-scripts`, `npm test` and
+   `npm run build`, then zip the contents of `dist/` (not the folder) as
+   `ToneStack-2-vX.Y.Z-browser-release.zip`.
+3. Put the tag, archive name and SHA-256 in `.github/workflows/pages.yml`
+   and merge the change.
+4. Tag the merge commit, publish a GitHub release with that same ZIP and
+   run the Pages workflow.
