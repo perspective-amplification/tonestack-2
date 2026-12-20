@@ -5,6 +5,13 @@ import { circuits, createCircuit, tapers } from './circuits.mjs';
 import { formatComponentValue, parseComponentValue } from './component-values.mjs';
 
 const factorKeys = ['log', 'logA', 'reverseLog'];
+// Parameters that sharing sites and mail tools add to links.
+const trackingKeys = new Set(['fbclid', 'gclid', 'dclid', 'msclkid', 'twclid', 'igshid', 'mc_cid', 'mc_eid', '_ga', '_gl', 'ref']);
+
+function tracking(key) {
+  const name = key.toLowerCase();
+  return name.startsWith('utm_') || trackingKeys.has(name);
+}
 
 function factor(text) {
   const value = /^(?:\d+(?:\.\d*)?|\.\d+)$/.test(text) ? Number(text) : NaN;
@@ -20,6 +27,7 @@ function position(text) {
 // Returns undefined when the link names no circuit and no settings.
 export function readLink(search, fallbackId) {
   const params = new URLSearchParams(search);
+  for (const key of [...params.keys()]) if (tracking(key)) params.delete(key);
   if (![...params.keys()].length) return undefined;
   const ignored = [];
   let circuitId = params.get('circuit') ?? fallbackId;

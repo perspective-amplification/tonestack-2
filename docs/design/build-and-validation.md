@@ -164,8 +164,11 @@ while you edit.
 | `log`, `logA`, `reverseLog` | Midpoint factor from 0 to 1 | `logA=0.2` |
 
 Identifiers and labels are case-insensitive. Without `circuit` the settings
-apply to the Fender tone stack. Unknown parameters and invalid values are
-ignored and listed beside the configuration actions. **Copy link** writes the
+apply to the Fender tone stack. Common tracking parameters (`utm_*`,
+`fbclid`, `gclid`, `dclid`, `msclkid`, `twclid`, `igshid`, `mc_cid`,
+`mc_eid`, `_ga`, `_gl` and `ref`) are dropped silently. Other unknown
+parameters and invalid values are ignored and listed beside the
+configuration actions. **Copy link** writes the
 catalogue identifier and only the values that differ from the catalogue
 defaults. For an imported configuration, names and pot labels are omitted.
 
