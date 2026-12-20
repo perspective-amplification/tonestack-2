@@ -21,6 +21,7 @@ const files = new Map([
   ['main.mjs', ['main.mjs', 'text/javascript']],
   ['circuits.mjs', ['circuits.mjs', 'text/javascript']],
   ['configuration.mjs', ['configuration.mjs', 'text/javascript']],
+  ['links.mjs', ['links.mjs', 'text/javascript']],
   ['plot.mjs', ['plot.mjs', 'text/javascript']],
   ['simulation.mjs', ['simulation.mjs', 'text/javascript']],
   ['vendor/eecircuit-engine.mjs', ['vendor/eecircuit-engine.mjs', 'text/javascript']],

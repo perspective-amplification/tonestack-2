@@ -6,6 +6,7 @@ import { SweepSimulator } from './simulation.mjs';
 import { readConfiguration, writeConfiguration } from './configuration.mjs';
 import { drawGrid, drawTraces } from './plot.mjs';
 import { formatComponentValue, parseComponentValue } from './component-values.mjs';
+import { readLink, writeLink } from './links.mjs';
 
 const selector = document.querySelector('#circuit');
 const algorithm = document.querySelector('#algorithm');
@@ -62,6 +63,9 @@ for (const [id, { name, group }] of Object.entries(circuits)) {
   }
   groups.get(group).append(new Option(name, id));
 }
+// List the tone stacks first and keep the basic filters at the end.
+if (groups.has('Basic filters')) selector.append(groups.get('Basic filters'));
+selector.selectedIndex = 0;
 
 function escapeMarkup(value) {
   return value.replaceAll('&', '&amp;').replaceAll('<', '&lt;').replaceAll('"', '&quot;');
@@ -463,6 +467,19 @@ document.querySelector('#export-configuration').addEventListener('click', () => 
   configurationStatus.textContent = 'Exported ' + circuit.name + '.';
 });
 
+document.querySelector('#copy-link').addEventListener('click', async () => {
+  if (!form.reportValidity()) return;
+  const circuit = settings[selector.value];
+  const url = new URL(writeLink(circuit), location.href).href;
+  const note = importedDefaults.has(selector.value) ? ' Imported names and labels are not included.' : '';
+  try {
+    await navigator.clipboard.writeText(url);
+    configurationStatus.textContent = 'Copied a link to ' + circuit.name + '.' + note;
+  } catch {
+    configurationStatus.textContent = 'Copy this link: ' + url;
+  }
+});
+
 selector.addEventListener('change', () => selectCircuit(selector.value));
 document.querySelector('#reset').addEventListener('click', () => {
   const id = selector.value;
@@ -489,6 +506,15 @@ theme.addEventListener('change', () => {
     // The current view still works when storage is unavailable.
   }
 });
+const link = readLink(location.search, selector.value);
+if (link) {
+  selector.value = link.circuitId;
+  settings[link.circuitId] = link.circuit;
+  if (link.ignored.length) {
+    configurationStatus.textContent = 'Ignored link settings: ' + link.ignored.slice(0, 3).map(item => item.slice(0, 60)).join(', ') +
+      (link.ignored.length > 3 ? '…' : '.');
+  }
+}
 new ResizeObserver(redrawPlot).observe(grid);
 void document.fonts.ready.then(redrawPlot);
 renderControls();

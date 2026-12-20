@@ -26,8 +26,9 @@ This check uses the analytical expectation in the Qt test source. The Qt executa
 
 ## Interactive circuit view
 
-The circuit selector groups seven basic filters, thirteen passive tone stacks and
-the Pearl OD5 active filter. The topologies and applied values come from the
+The circuit selector lists thirteen passive tone stacks, the Pearl OD5 active
+filter and then seven basic filters. The page opens on the first entry, the
+Fender tone stack, unless a link selects another circuit. The topologies and applied values come from the
 [Qt source catalogue and circuit decks](https://github.com/perspective-amplification/tonestack/tree/de4dfc9f0b2934e71c24134d8dd1e4ab0981de8e/circuits).
 Component values are in whole ohms, picofarads or microhenries, following the Qt component adapters. Fender exposes position (0–99),
 resistance and taper for Bass, Mid and Treble, plus a per-circuit midpoint or legacy
@@ -145,6 +146,35 @@ imported the original seven-entry Qt basic catalogue and a Qt v2 Pearl
 configuration, and rejected an unsupported deck while preserving the selected
 circuit. The host test compared all 161 complex samples before and after
 serialising an imported Pearl configuration.
+
+## Links
+
+The query string can select a circuit and override its defaults. Link
+settings apply on page load only, and the page does not rewrite its address
+while you edit.
+
+| Parameter | Value | Example |
+| --- | --- | --- |
+| `circuit` | Catalogue identifier, such as `fender`, `marshall` or `rc` | `circuit=vox` |
+| Component identifier | Value in schematic notation or base units | `R1=4k7`, `C2=22n` |
+| Pot identifier or label | Position from 0 to 99 | `RP3=72`, `treble=72` |
+| `<pot>.resistance` | Resistance in schematic notation or ohms | `RP1.resistance=1M` |
+| `<pot>.taper` | `linear`, `log`, `logA`, `reverse` or `s` | `RP2.taper=log` |
+| `algorithm` | `midpoint` or `legacy` | `algorithm=legacy` |
+| `log`, `logA`, `reverseLog` | Midpoint factor from 0 to 1 | `logA=0.2` |
+
+Identifiers and labels are case-insensitive. Without `circuit` the settings
+apply to the Fender tone stack. Unknown parameters and invalid values are
+ignored and listed beside the configuration actions. **Copy link** writes the
+catalogue identifier and only the values that differ from the catalogue
+defaults. For an imported configuration, names and pot labels are omitted.
+
+Ran `npm test` (43 host tests) and `npm run build`. In the Claude desktop
+browser (Chromium) on the loopback preview, a Marshall link with a component
+value, a pot position by label, a taper, the legacy algorithm and an unknown
+parameter applied the valid settings, reported the unknown one and simulated
+without console errors. Copy link then produced a link with the changed values
+only. Other browsers were not checked.
 
 ## Interface style
 
