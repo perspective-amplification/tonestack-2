@@ -21,6 +21,7 @@ ToneStack 2 is the browser-based successor to Perspective Amplification's Qt Ton
 - **Potentiometer sweeps** overlay the response at multiple control positions.
 - **Named comparisons** let you save traces, recolour or delete them, and restore the settings that produced them.
 - **Configuration import and export** supports ToneStack 2 JSON, with legacy Qt `.tsc` import for built-in circuits.
+- **Shareable links** open a chosen circuit with any changed component values and pot settings. **Copy link** creates one from the current settings.
 
 ## Browser Support
 
