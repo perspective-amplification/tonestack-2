@@ -8,6 +8,14 @@ import { readLink, writeLink } from '../src/links.mjs';
 
 test('An empty query leaves the page at its defaults', () => {
   assert.equal(readLink('', 'fender'), undefined);
+  assert.equal(readLink('?utm_source=forum&fbclid=abc', 'fender'), undefined);
+});
+
+test('Tracking parameters are dropped without a report', () => {
+  const { circuitId, circuit, ignored } = readLink('?circuit=vox&UTM_Medium=social&gclid=1&RP1=10&ref=mail', 'fender');
+  assert.equal(circuitId, 'vox');
+  assert.deepEqual(ignored, []);
+  assert.equal(circuit.pots[0].position, 10);
 });
 
 test('A link selects a circuit and applies its settings', () => {
