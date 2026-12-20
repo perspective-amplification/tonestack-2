@@ -3,6 +3,23 @@
 GitHub Pages serves a pinned release ZIP, not the `main` branch. Each
 release below records what changed and how it was checked.
 
+## v0.3.2
+
+Each pot segment is at least 1 Ω, so the end stops (positions 0 and 99) no
+longer pass a zero-ohm resistor to ngspice. See
+[interactive circuit view](build-and-validation.md#interactive-circuit-view).
+
+The simulator files are byte-identical to v0.2.0. From a clean checkout,
+`npm ci --ignore-scripts`, `npm test` (45 host tests passed) and
+`npm run build` succeeded on Windows with Node.js 26.14.0. A host check
+simulated every circuit with pots at positions 0 and 99 (30 sweeps), each
+with 161 finite samples. In the Claude desktop built-in browser (Chromium)
+on `npm run preview`, a Fender link with Bass and Mid at 0 and Treble at 99
+simulated without errors, and the selector order, tracking-parameter
+handling and `application/wasm` type were checked. End-stop responses were
+not compared with an independent reference. Firefox, WebKit and the public
+site were not checked before release.
+
 ## v0.3.1
 
 Links drop common tracking parameters, such as `utm_*` and `fbclid`,
